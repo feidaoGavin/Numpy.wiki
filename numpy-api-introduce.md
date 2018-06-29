@@ -2,30 +2,30 @@ Welcome to the Numpy wiki!
 #Numpy API 介绍:
 ## Numpy简单创建数组
 import numpy as np
- # 创建简单的列表
+ #### 创建简单的列表
 a = [1, 2, 3, 4]
- # 将列表转换为数组
+ #### 将列表转换为数组
 b = np.array(b)
 
 ## Numpy查看数组属性
- # 数组元素个数
+ #### 数组元素个数
 b.size
 
- # 数组形状
+ #### 数组形状
 b.shape
 
- # 数组维度
+ #### 数组维度
 b.ndim
 
- # 数组元素类型
+ #### 数组元素类型
 b.dtype
 
 ## 快速创建N维数组的api函数
 
- # 创建10行10列的数值为浮点1的矩阵
+ #### 创建10行10列的数值为浮点1的矩阵
 array_one = np.ones([10, 10])
 
- # 创建10行10列的数值为浮点0的矩阵
+ #### 创建10行10列的数值为浮点0的矩阵
 array_zero = np.zeros([10, 10])
 
 ### 从现有的数据创建数组
@@ -46,14 +46,14 @@ np.random.randint(0, 100) 创建指定范围内的一个整数
 
 ### 数组的索引, 切片
 
- # 正态生成4行5列的二维数组
+ #### 正态生成4行5列的二维数组
 arr = np.random.normal(1.75, 0.1, (4, 5))
 print(arr)
- # 截取第1至2行的第2至3列(从第0行算起)
+ #### 截取第1至2行的第2至3列(从第0行算起)
 after_arr = arr[1:3, 2:4]
 print(after_arr)
 
- # 改变数组形状(要求前后元素个数匹配)
+ #### 改变数组形状(要求前后元素个数匹配)
 print("reshape函数的使用!")
 one_20 = np.ones([20])
 print("-->1行20列<--")
@@ -78,7 +78,7 @@ np.where(stus_score < 80, 0, 90) //小于80，替换为0，大于80，替换为9
 ### 指定轴最大值amax(参数1: 数组; 参数2: axis=0/1; 0表示列1表示行)
 
 stus_score = np.array([[80, 88], [82, 81], [84, 75], [86, 83], [75, 81]])
- # 求每一列的最大值(0表示列)
+ #### 求每一列的最大值(0表示列)
 print("每一列的最大值为:")
 result = np.amax(stus_score, axis=0)
 print(result)
@@ -89,12 +89,12 @@ print(result)
 
 ### 指定轴最小值amin
 stus_score = np.array([[80, 88], [82, 81], [84, 75], [86, 83], [75, 81]])
- # 求每一行的最小值(0表示列)
+ #### 求每一行的最小值(0表示列)
 print("每一列的最小值为:")
 result = np.amin(stus_score, axis=0)
 print(result)
 
- # 求每一行的最小值(1表示行)
+ #### 求每一行的最小值(1表示行)
 print("每一行的最小值为:")
 result = np.amin(stus_score, axis=1)
 print(result)
@@ -102,12 +102,12 @@ print(result)
 ### 指定轴平均值mean
 
 stus_score = np.array([[80, 88], [82, 81], [84, 75], [86, 83], [75, 81]])
- # 求每一行的平均值(0表示列)
+ #### 求每一行的平均值(0表示列)
 print("每一列的平均值:")
 result = np.mean(stus_score, axis=0)
 print(result)
 
- # 求每一行的平均值(1表示行)
+ #### 求每一行的平均值(1表示行)
 print("每一行的平均值:")
 result = np.mean(stus_score, axis=1)
 print(result)
@@ -115,12 +115,12 @@ print(result)
 ### 方差std
 
 stus_score = np.array([[80, 88], [82, 81], [84, 75], [86, 83], [75, 81]])
- # 求每一行的方差(0表示列)
+ #### 求每一行的方差(0表示列)
 print("每一列的方差:")
 result = np.std(stus_score, axis=0)
 print(result)
 
- # 求每一行的方差(1表示行)
+ #### 求每一行的方差(1表示行)
 print("每一行的方差:")
 result = np.std(stus_score, axis=1)
 print(result)
@@ -133,7 +133,7 @@ stus_score = np.array([[80, 88], [82, 81], [84, 75], [86, 83], [75, 81]])
 print("加分前:")
 print(stus_score)
 
- # 为所有平时成绩都加5分
+ #### 为所有平时成绩都加5分
 stus_score[:, 0] = stus_score[:, 0]+5
 print("加分后:")
 print(stus_score)
@@ -142,7 +142,7 @@ stus_score = np.array([[80, 88], [82, 81], [84, 75], [86, 83], [75, 81]])
 print("减半前:")
 print(stus_score)
 
- # 平时成绩减半
+ #### 平时成绩减半
 stus_score[:, 0] = stus_score[:, 0]*0.5
 print("减半后:")
 print(stus_score)
@@ -165,7 +165,7 @@ print("a/b为", f)
 ### 计算规则
 
 stus_score = np.array([[80, 88], [82, 81], [84, 75], [86, 83], [75, 81]])
- # 平时成绩占40% 期末成绩占60%, 计算结果
+ #### 平时成绩占40% 期末成绩占60%, 计算结果
 q = np.array([[0.4], [0.6]])
 result = np.dot(stus_score, q)
 print("最终结果为:")
@@ -183,7 +183,7 @@ print("v2为:")
 v2 = [[12, 13, 14, 15, 16, 17], 
       [18, 19, 20, 21, 22, 23]]
 print(v2)
-# 垂直拼接
+ #### 垂直拼接
 result = np.vstack((v1, v2))
 print("v1和v2垂直拼接的结果为")
 print(result)
@@ -198,7 +198,7 @@ print("v2为:")
 v2 = [[12, 13, 14, 15, 16, 17], 
       [18, 19, 20, 21, 22, 23]]
 print(v2)
-# 垂直拼接
+ #### 水平拼接
 result = np.hstack((v1, v2))
 print("v1和v2水平拼接的结果为")
 print(result)
