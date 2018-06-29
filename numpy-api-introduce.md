@@ -2,22 +2,22 @@ Welcome to the Numpy wiki!
 #Numpy API 介绍:
 ## Numpy简单创建数组
 import numpy as np
-### 创建简单的列表
+ # 创建简单的列表
 a = [1, 2, 3, 4]
-### 将列表转换为数组
+ # 将列表转换为数组
 b = np.array(b)
 
 ## Numpy查看数组属性
-### 数组元素个数
+ # 数组元素个数
 b.size
 
-### 数组形状
+ # 数组形状
 b.shape
 
-### 数组维度
+ # 数组维度
 b.ndim
 
-### 数组元素类型
+ # 数组元素类型
 b.dtype
 
 ## 快速创建N维数组的api函数
